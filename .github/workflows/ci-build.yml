@@ -22,9 +22,9 @@ jobs:
         node-version: [16.x]
     name: Lint, Test, and Build on Node.js ${{ matrix.node-version }}
     steps:
-      - uses: actions/checkout@master
+      - uses: actions/checkout@61b9e3751b92087fd0b06925ba6dd6314e06f089 # master
       - name: Set Up Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@f1f314fca9dfce2769ece7d933488f076716723e # v1.4.6
         with:
           node-version: ${{ matrix.node-version }}
       - name: Install Dependencies on Node ${{ matrix.node-version }}
