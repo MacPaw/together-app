@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check Commits Has Stand With Ukraine Message
-        uses: gsactions/commit-message-checker@v1
+        uses: gsactions/commit-message-checker@b88ee88552f16f594ca19cb2c7fcd90df95c9bd4 # v1.0.1
         with:
           pattern: '(:ukraine: #StandWithUkraine\s.*)'
           flags: 'gm'
