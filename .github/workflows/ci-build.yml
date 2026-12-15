@@ -19,17 +19,21 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [16.x]
+        node-version: [22.x]
     name: Lint, Test, and Build on Node.js ${{ matrix.node-version }}
     steps:
-      - uses: actions/checkout@61b9e3751b92087fd0b06925ba6dd6314e06f089 # master
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set Up Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@f1f314fca9dfce2769ece7d933488f076716723e # v1.4.6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node-version }}
+          registry-url: https://registry.npmjs.org
+      # @macpaw/macpaw-ui is a restricted npm package; its react@17 peer conflicts with next@14
       - name: Install Dependencies on Node ${{ matrix.node-version }}
-        run: npm install
+        run: npm ci --legacy-peer-deps
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.ORG_GHA_TOKEN_NPMJS_PACKAGES_RO }}
       - name: Check Linter on Node ${{ matrix.node-version }}
-        run: npm next lint
+        run: npm run lint
       - name: Build on Node ${{ matrix.node-version }}
         run: npm run build
