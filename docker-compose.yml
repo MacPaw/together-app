@@ -13,7 +13,7 @@ services:
       POSTGRES_PASSWORD: admin
 
   node:
-    image: node:16.14.0
+    image: us-docker.pkg.dev/macpaw-devops/nix/base/node:26.15.1-r0
     container_name: together
     ports:
       - 3000:3000
